@@ -1097,7 +1097,7 @@ if (vid) { const src = vid.dataset.src;
     const data = { EMAIL: e, FNAME: v('FNAME'), LNAME: v('LNAME') }; if (f.elements.oksms.checked && ph) data.PHONE = ph;
     try { const r = await send(data);
       if (r.result === 'success') { const d = document.createElement('div'); d.className = 'm-stay-done'; const b = document.createElement('b'); b.textContent = 'Nearly done'; const p = document.createElement('p'); p.textContent = 'Check your inbox and click the link in our email to confirm. You can unsubscribe at any time.'; d.append(b, p); f.replaceChildren(d); return; }
-      const m = String(r.msg || ''); say(/already subscribed/i.test(m) ? 'You’re already on our list. Thank you!' : /too many/i.test(m) ? 'Too many attempts. Please try again later.' : 'That didn’t work. Check your details and try again.', !/already subscribed/i.test(m));
+      const m = String(r.msg || ''); say(/already subscribed/i.test(m) ? 'You’re already on our list. Thank you!' : /too many/i.test(m) ? 'Too many attempts. Please try again later.' : ('That didn’t work: ' + (m.replace(/<[^>]*>/g, '').replace(/^\s*\d+\s*-\s*/, '').trim() || 'check your details and try again.')), !/already subscribed/i.test(m));
     } catch (e2) { say('Couldn’t connect. Check your internet connection and try again.', true); }
     btn.disabled = false; btn.textContent = 'Keep me posted'; });
 })();
