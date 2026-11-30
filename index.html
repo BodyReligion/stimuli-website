@@ -1100,15 +1100,11 @@ if (vid) { const src = vid.dataset.src;
     if (!/^\S+@\S+\.\S+$/.test(e)) { say('Enter your email address.', true); f.elements.EMAIL.focus(); return; }
     if (!f.elements.okmail.checked) { say('Tick the box to say you’d like our emails.', true); return; }
     if (f.elements.oksms.checked && ph.length < 8) { say('Add your mobile number for texts, or untick texts.', true); f.elements.PHONE.focus(); return; }
-    btn.disabled = true; btn.textContent = 'Sending…'; say('');
     const data = { EMAIL: e, FNAME: v('FNAME'), LNAME: v('LNAME') }; if (f.elements.oksms.checked && ph) data.PHONE = ph;
-    try { const r = await send(data);
-      if (r.result === 'success') { const d = document.createElement('div'); d.className = 'm-stay-done'; const b = document.createElement('b'); b.textContent = 'Nearly done'; const p = document.createElement('p'); p.textContent = 'Check your inbox and click the link in our email to confirm. You can unsubscribe at any time.'; d.append(b, p); f.replaceChildren(d); return; }
-      const m = String(r.msg || '');
-      if (/captcha/i.test(m)) { finishOnMailchimp(data, 'Mailchimp needs a quick “I’m not a robot” check to finish.'); return; }
-      say(/already subscribed/i.test(m) ? 'You’re already on our list. Thank you!' : /too many/i.test(m) ? 'Too many attempts. Please try again later.' : ('That didn’t work: ' + (m.replace(/<[^>]*>/g, '').replace(/^\s*\d+\s*-\s*/, '').trim() || 'check your details and try again.')), !/already subscribed/i.test(m));
-    } catch (e2) { finishOnMailchimp(data, 'Finish signing up on Mailchimp’s page.'); return; }
-    btn.disabled = false; btn.textContent = 'Keep me posted'; });
+    // straight to Mailchimp's own page (its robot check and confirmation), details filled in; opened from the click so it isn't blocked
+    const pf = document.createElement('form'); pf.method = 'post'; pf.target = '_blank'; pf.action = L.base.replace('post-json', 'post') + '?u=' + L.u + '&id=' + L.id + '&f_id=' + L.f_id;
+    Object.entries(data).forEach(([k, v2]) => { const x = document.createElement('input'); x.type = 'hidden'; x.name = k; x.value = v2; pf.append(x); }); document.body.append(pf); pf.submit(); pf.remove();
+    const d = document.createElement('div'); d.className = 'm-stay-done'; const b = document.createElement('b'); b.textContent = 'Nearly done'; const p2 = document.createElement('p'); p2.textContent = 'Finish on the Mailchimp page that just opened, then click the link in our email to confirm. You can unsubscribe at any time.'; d.append(b, p2); f.replaceChildren(d); });
 })();
 </script>
 </body>
