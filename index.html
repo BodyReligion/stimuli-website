@@ -1088,6 +1088,13 @@ if (vid) { const src = vid.dataset.src;
     const sc = document.createElement('script'); let done = false; const end = () => { done = true; try { delete window[cb]; } catch (e) { window[cb] = undefined; } sc.remove(); };
     window[cb] = d => { end(); res(d || {}); }; sc.onerror = () => { if (!done) { end(); rej(new Error('net')); } }; setTimeout(() => { if (!done) { end(); rej(new Error('timeout')); } }, 15000);
     sc.src = L.base + '?' + q.toString(); document.head.append(sc); });
+  const finishOnMailchimp = (data, why) => { // Mailchimp's own page, details filled in (its robot check, or when the direct route is blocked)
+    say(why); f.querySelectorAll('.m-stay-fin').forEach(x => x.remove());
+    const fin = document.createElement('button'); fin.type = 'button'; fin.className = 'm-btn primary m-stay-fin'; fin.textContent = 'Finish on Mailchimp';
+    fin.onclick = () => { const pf = document.createElement('form'); pf.method = 'post'; pf.target = '_blank'; pf.action = L.base.replace('post-json', 'post') + '?u=' + L.u + '&id=' + L.id + '&f_id=' + L.f_id;
+      Object.entries(data).forEach(([k, v2]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v2; pf.append(i); }); document.body.append(pf); pf.submit(); pf.remove();
+      say('Finish in the Mailchimp tab, then check your inbox to confirm.'); fin.remove(); };
+    msg.after(fin); btn.disabled = false; btn.textContent = 'Keep me posted'; };
   f.addEventListener('submit', async ev => { ev.preventDefault();
     const v = n => (f.elements[n].value || '').trim(), e = v('EMAIL'), ph = v('PHONE').replace(/[^\d+]/g, '');
     if (!/^\S+@\S+\.\S+$/.test(e)) { say('Enter your email address.', true); f.elements.EMAIL.focus(); return; }
@@ -1098,15 +1105,9 @@ if (vid) { const src = vid.dataset.src;
     try { const r = await send(data);
       if (r.result === 'success') { const d = document.createElement('div'); d.className = 'm-stay-done'; const b = document.createElement('b'); b.textContent = 'Nearly done'; const p = document.createElement('p'); p.textContent = 'Check your inbox and click the link in our email to confirm. You can unsubscribe at any time.'; d.append(b, p); f.replaceChildren(d); return; }
       const m = String(r.msg || '');
-      if (/captcha/i.test(m)) { // Mailchimp wants its "I'm not a robot" check: finish on its own page, details filled in
-        say('Mailchimp needs a quick “I’m not a robot” check to finish.');
-        const fin = document.createElement('button'); fin.type = 'button'; fin.className = 'm-btn primary'; fin.textContent = 'Finish on Mailchimp';
-        fin.onclick = () => { const pf = document.createElement('form'); pf.method = 'post'; pf.target = '_blank'; pf.action = L.base.replace('post-json', 'post') + '?u=' + L.u + '&id=' + L.id + '&f_id=' + L.f_id;
-          Object.entries(data).forEach(([k, v2]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v2; pf.append(i); }); document.body.append(pf); pf.submit(); pf.remove();
-          say('Finish in the Mailchimp tab, then check your inbox to confirm.'); fin.remove(); };
-        msg.after(fin); btn.disabled = false; btn.textContent = 'Keep me posted'; return; }
+      if (/captcha/i.test(m)) { finishOnMailchimp(data, 'Mailchimp needs a quick “I’m not a robot” check to finish.'); return; }
       say(/already subscribed/i.test(m) ? 'You’re already on our list. Thank you!' : /too many/i.test(m) ? 'Too many attempts. Please try again later.' : ('That didn’t work: ' + (m.replace(/<[^>]*>/g, '').replace(/^\s*\d+\s*-\s*/, '').trim() || 'check your details and try again.')), !/already subscribed/i.test(m));
-    } catch (e2) { say('Couldn’t connect. Check your internet connection and try again.', true); }
+    } catch (e2) { finishOnMailchimp(data, 'Finish signing up on Mailchimp’s page.'); return; }
     btn.disabled = false; btn.textContent = 'Keep me posted'; });
 })();
 </script>
