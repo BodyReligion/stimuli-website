@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="STiMUL-i: bio-hack your subconscious">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 <style>
 /* STiMUL-i mobile layer: restyles the desktop engine's own panels for one-channel phone use.
@@ -1115,6 +1115,22 @@ if (vid) { const src = vid.dataset.src;
     const pf = document.createElement('form'); pf.method = 'post'; pf.target = '_blank'; pf.action = L.base.replace('post-json', 'post') + '?u=' + L.u + '&id=' + L.id + '&f_id=' + L.f_id;
     Object.entries(data).forEach(([k, v2]) => { const x = document.createElement('input'); x.type = 'hidden'; x.name = k; x.value = v2; pf.append(x); }); document.body.append(pf); pf.submit(); pf.remove();
     const d = document.createElement('div'); d.className = 'm-stay-done'; const b = document.createElement('b'); b.textContent = 'Nearly done'; const p2 = document.createElement('p'); p2.textContent = 'Finish on the Mailchimp page that just opened, then click the link in our email to confirm. You can unsubscribe at any time.'; d.append(b, p2); f.replaceChildren(d); });
+})();
+</script>
+<script>
+/* Channel videos: YouTube won't let a web page read the channel's list, so the content site keeps a copy (refreshed every 3 hours). */
+(function () {
+  var box = document.querySelector('#m-home .m-yt') || document.querySelector('.m-yt'); if (!box) return;
+  fetch('https://bodyreligion.github.io/stimuli-content/youtube.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
+    if (!Array.isArray(list) || !list.length) return;
+    box.replaceChildren.apply(box, list.map(function (v) {
+      var a = document.createElement('a'); a.className = 'm-ytc'; a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v[0]);
+      a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', v[1]);
+      var t = document.createElement('span'); t.className = 'm-ytt'; t.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + encodeURIComponent(v[0]) + '/mqdefault.jpg")';
+      var n = document.createElement('span'); n.className = 'm-ytn'; n.textContent = v[1];
+      a.append(t, n); return a;
+    }));
+  }).catch(function () {});
 })();
 </script>
 </body>
