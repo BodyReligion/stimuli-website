@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get STiMUL-i</title>
+<meta name="description" content="Supraliminal vision boards, binaural beats and brainwave flashing in one studio. Bio-hack your subconscious.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STiMUL-i">
+<meta property="og:title" content="STiMUL-i: now on the App Store">
+<meta property="og:description" content="Supraliminal vision boards, binaural beats and brainwave flashing in one studio. Bio-hack your subconscious.">
+<meta property="og:url" content="https://stimul-i.com/app/">
+<meta property="og:image" content="https://stimul-i.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="STiMUL-i: bio-hack your subconscious">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #07090c; color: #e8eef2;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  img.logo { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-weight: 400; letter-spacing: .02em; margin: 16px 0 4px; font-size: 2rem; }
+  p.tag { color: #4fe0ea; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; margin: 0 0 24px; }
+  a.btn { display: block; margin: 10px auto; max-width: 280px; padding: 14px 18px; border-radius: 12px; background: #4fe0ea; color: #041014; text-decoration: none; font-weight: 600; }
+  span.soon { display: block; margin: 10px auto; max-width: 280px; padding: 14px 18px; border-radius: 12px; border: 1px solid #2a3640; color: #8a9aa6; }
+  a.home { color: #8a9aa6; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../assets/apple-touch-icon.png?v=3" alt="STiMUL-i">
+  <h1>STiMUL-i</h1>
+  <p class="tag">Bio-hack your subconscious</p>
+  <a class="btn" id="ios" href="https://apps.apple.com/gb/app/stimul-i/id6448865940">Download on the App Store</a>
+  <span class="soon" id="android">Coming soon to Google Play</span>
+  <p><a class="home" href="https://stimul-i.com/">stimul-i.com</a></p>
+</main>
+<script>
+  // iPhone and iPad go straight to the App Store; everyone else sees this page (Android: coming soon).
+  var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  if (ios) location.replace(document.getElementById('ios').href);
+</script>
+</body>
+</html>
