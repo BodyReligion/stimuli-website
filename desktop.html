@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STiMUL-i for Mac and Windows</title>
+<meta name="description" content="STiMUL-i, the supraliminal vision-boarding studio, for Mac and Windows. £119.99 a year.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STiMUL-i">
+<meta property="og:title" content="STiMUL-i for Mac and Windows">
+<meta property="og:description" content="The supraliminal vision-boarding studio on your computer. Bio-hack your subconscious.">
+<meta property="og:url" content="https://stimul-i.com/desktop.html">
+<meta property="og:image" content="https://stimul-i.com/assets/share3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root { --ink:#07080b; --surface:#101318; --line:#232830; --text:#edf0f3; --muted:#8a939f; --accent:#4fe0ea; --warn:#f2b84b;
+  --font:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --display:"DM Serif Display", Georgia, serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--text); font: 400 16px/1.7 var(--font); -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); }
+.top { position: sticky; top: 0; z-index: 5; background: rgba(7,8,11,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px), 4vw) 12px max(16px, env(safe-area-inset-left, 0px), 4vw); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 400 22px var(--display); }
+.brand img { width: 28px; height: 28px; border-radius: 6px; }
+.brand i { font-style: normal; color: var(--accent); }
+.back { color: var(--muted); text-decoration: none; font-size: 14px; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; white-space: nowrap; }
+.back:hover { color: var(--text); border-color: var(--accent); }
+main { max-width: 860px; margin: 0 auto; padding: 44px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+.k { color: var(--accent); font: 600 13px var(--font); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+h1 { font: 400 clamp(36px, 6vw, 60px)/1.05 var(--display); margin: 10px 0 12px; text-wrap: balance; }
+h2 { font: 400 28px/1.25 var(--display); margin: 52px 0 12px; scroll-margin-top: 80px; text-wrap: balance; }
+p, li { color: #c9ced5; } p { margin: 8px 0; } strong { color: var(--text); font-weight: 600; }
+.lede { font-size: 18px; color: #c9ced5; max-width: 62ch; }
+.shot { margin: 28px 0 8px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 1200 / 630; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.buy { display: grid; grid-template-columns: 1fr auto; gap: 20px 28px; align-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 26px 28px; margin: 28px 0; }
+.price { font: 600 46px/1 var(--font); letter-spacing: -.02em; } .price small { font: 400 16px var(--font); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 14px 22px; font: 600 16px var(--font); text-decoration: none; border: 1px solid var(--line); color: var(--text); background: transparent; cursor: pointer; }
+.btn.primary { background: var(--accent); color: #041014; border-color: var(--accent); }
+.btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.note { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.code { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; font-size: 15px; color: #c9ced5; }
+.code b { color: var(--text); } .pill { display: inline-block; border: 1px dashed var(--accent); color: var(--accent); border-radius: 8px; padding: 1px 10px; font-weight: 600; letter-spacing: .04em; user-select: all; }
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+.dl a { display: block; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--text); }
+.dl a:hover { border-color: var(--accent); } .dl b { display: block; font-size: 18px; } .dl span { color: var(--muted); font-size: 14px; }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 12px; }
+ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px 14px 62px; position: relative; background: var(--surface); }
+ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #041014; font-weight: 600; display: grid; place-items: center; }
+.thanks { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 18px; padding: 22px 26px; margin: 24px 0; }
+.thanks .key { font: 600 20px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--text); background: #0b0e12; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; word-break: break-all; user-select: all; }
+.warn { border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); border-radius: 14px; padding: 14px 18px; margin: 18px 0; }
+.warn p { color: var(--text); } .warn strong { color: var(--warn); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; } td { padding: 8px 0; border-bottom: 1px solid var(--line); color: #c9ced5; vertical-align: top; } td:first-child { color: var(--text); width: 34%; padding-right: 14px; }
+footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 14px; padding: 26px max(16px, env(safe-area-inset-right, 0px), 4vw) 30px max(16px, env(safe-area-inset-left, 0px), 4vw);
+  display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: var(--text); }
+@media (max-width: 620px) { .buy { grid-template-columns: 1fr; } .btn.primary { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="assets/icon-192.png?v=3" alt="" width="28" height="28"><span>STiMUL<i>-i</i></span></a><a class="back" href="index.html">Back to the site</a></header>
+<main>
+<div class="thanks" id="thanks" hidden>
+  <p class="k">Thank you</p>
+  <h2 style="margin:6px 0 4px">Your STiMUL-i licence</h2>
+  <p>Here is your licence key. We've also emailed it to <strong id="t-email">you</strong>.</p>
+  <div class="key" id="t-key"></div>
+  <p>Download STiMUL-i below, open it, tap <strong>Studio</strong> and enter this key under <strong>Already bought?</strong></p>
+</div>
+
+<p class="k">Mac &amp; Windows</p>
+<h1>STiMUL-i on your computer</h1>
+<p class="lede">The full supraliminal vision-boarding studio on a big screen: layer your own photos, statements, videos and sacred geometry, flash them at brainwave frequencies, add binaural beats to your music, and record your sessions. It's the same STiMUL-i as on iPhone and Android, built for your Mac or PC.</p>
+<div class="shot"><img src="assets/share3.jpg" alt="STiMUL-i: bio-hack your subconscious" width="1200" height="630"></div>
+
+<section id="buy" class="buy" aria-label="Buy STiMUL-i for Mac and Windows">
+  <div>
+    <div class="price">£119.99<small>a year</small></div>
+    <p class="note">Mac and Windows. Renews yearly; cancel any time. VAT and local taxes are handled at checkout.</p>
+  </div>
+  <a class="btn primary" id="buy-btn" href="#" aria-disabled="true">Coming soon</a>
+  <div class="code" id="code-box">Have a code? Enter it at checkout: <b>BODYRELIGION</b> and affiliate codes take your first year to £77 or £88.</div>
+</section>
+
+<h2 id="download">Download</h2>
+<div class="dl">
+  <a id="dl-mac" href="#"><b>STiMUL-i for Mac</b><span>macOS 11 or later · Apple silicon and Intel</span></a>
+  <a id="dl-win" href="#"><b>STiMUL-i for Windows</b><span>Windows 10 or 11 · 64-bit</span></a>
+</div>
+<p class="note">The download is free. The Studio unlocks with your licence key.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Buy</strong> with the button above. Our payment partner, Dodo Payments, handles the checkout and emails your licence key straight away.</li>
+  <li><strong>Download and install</strong> STiMUL-i for your Mac or PC.</li>
+  <li><strong>Open STiMUL-i</strong>, tap Studio, and enter your licence key under <em>Already bought?</em> That's it: everything is unlocked.</li>
+</ol>
+
+<h2 id="manage">Your subscription</h2>
+<table>
+  <tr><td>Manage or cancel</td><td>Use the link in your receipt email from Dodo Payments. Cancelling stops the next renewal; STiMUL-i keeps working until the end of the year you've paid for.</td></tr>
+  <tr><td>A new computer</td><td>In STiMUL-i, open Settings › Your access › <em>Deactivate this computer</em>, then enter your key on the new one.</td></tr>
+  <tr><td>Lost your key</td><td>It's in your receipt email. Can't find it? Email <strong>wesupport@stimul-i.com</strong> from the address you bought with.</td></tr>
+  <tr><td>Offline</td><td>STiMUL-i works offline. It checks your licence when you're online, and keeps working for two weeks between checks.</td></tr>
+  <tr><td>Phone and computer</td><td>The iPhone and Android apps are subscribed separately through the App Store and Google Play.</td></tr>
+</table>
+
+<div class="warn"><p><strong>Flashing images.</strong> STiMUL-i uses flashing images. If you have photosensitive epilepsy or are sensitive to flashing lights, please don't use it. STiMUL-i is a wellbeing and creativity tool, not a medical device.</p></div>
+</main>
+<footer><span>© Body Religion Ltd</span><nav><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="affiliate.html">Affiliates</a></nav></footer>
+<script>
+/* Fill in once the Dodo Payments product exists and the installers are uploaded. */
+const BUY_URL = '';   // the Dodo Payments payment link for "STiMUL-i for Mac and Windows" (yearly)
+const DL = { mac: 'https://github.com/BodyReligion/stimuli-website/releases/latest/download/STiMUL-i-Mac.dmg',
+             win: 'https://github.com/BodyReligion/stimuli-website/releases/latest/download/STiMUL-i-Windows-Setup.exe' };
+const READY = { buy: !!BUY_URL, downloads: false };
+(function () {
+  const q = new URLSearchParams(location.search);
+  const btn = document.getElementById('buy-btn');
+  if (READY.buy) { const u = new URL(BUY_URL); u.searchParams.set('redirect_url', 'https://stimul-i.com/desktop.html'); btn.href = u.toString(); btn.removeAttribute('aria-disabled'); btn.textContent = 'Buy STiMUL-i'; }
+  for (const k of ['mac', 'win']) { const a = document.getElementById('dl-' + k); if (READY.downloads) a.href = DL[k]; else { a.removeAttribute('href'); a.querySelector('span').textContent += ' · coming soon'; } }
+  const code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code) document.getElementById('code-box').innerHTML = 'Your code <span class="pill">' + code + '</span> Enter it at checkout for your first-year discount.';
+  const key = q.get('license_key');
+  if (key) { const t = document.getElementById('thanks'); document.getElementById('t-key').textContent = key; const em = q.get('email'); if (em) document.getElementById('t-email').textContent = em; t.hidden = false; }
+})();
+</script>
+</body>
+</html>
