@@ -35,13 +35,14 @@
   <h1>STiMUL-i</h1>
   <p class="tag">Bio-hack your subconscious</p>
   <a class="btn" id="ios" href="https://apps.apple.com/gb/app/stimul-i/id6448865940">Download on the App Store</a>
-  <span class="soon" id="android">Coming soon to Google Play</span>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.bodyreligion.stimuli">Get it on Google Play</a>
   <p><a class="home" href="https://stimul-i.com/">stimul-i.com</a></p>
 </main>
 <script>
-  // iPhone and iPad go straight to the App Store; everyone else sees this page (Android: coming soon).
+  // iPhone and iPad go straight to the App Store, Android phones to Google Play; everyone else sees this page with both buttons.
   var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   if (ios) location.replace(document.getElementById('ios').href);
+  else if (/Android/i.test(ua)) location.replace(document.getElementById('android').href);
 </script>
 </body>
 </html>
