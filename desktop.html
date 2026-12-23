@@ -113,10 +113,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } footer a { color: 
 <footer><span>© Body Religion Ltd</span><nav><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="affiliate.html">Affiliates</a></nav></footer>
 <script>
 /* Fill in once the Dodo Payments product exists and the installers are uploaded. */
-const BUY_URL = '';   // the Dodo Payments payment link for "STiMUL-i for Mac and Windows" (yearly)
+const BUY_URL = 'https://checkout.dodopayments.com/buy/pdt_0NuelYckLr5AUfwLIfZiP?quantity=1';   // the Dodo Payments payment link for "STiMUL-i for Mac and Windows" (yearly)
 const DL = { mac: 'https://github.com/BodyReligion/stimuli-website/releases/latest/download/STiMUL-i-Mac.dmg',
              win: 'https://github.com/BodyReligion/stimuli-website/releases/latest/download/STiMUL-i-Windows-Setup.exe' };
-const READY = { buy: !!BUY_URL, downloads: false };
+const READY = { buy: !!BUY_URL, downloads: true };
 (function () {
   const q = new URLSearchParams(location.search);
   const btn = document.getElementById('buy-btn');
